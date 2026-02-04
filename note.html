@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rosy Scripts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, #ffe4ec, #fff);
+    color: #333;
+}
+
+header {
+    background: #ff7aa2;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+}
+
+section {
+    padding: 30px;
+    max-width: 900px;
+    margin: auto;
+}
+
+h2 {
+    color: #ff4f81;
+    margin-bottom: 10px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff4f81;
+}
+
+form input, form textarea, form select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 15px;
+}
+
+button {
+    background: #ff4f81;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+}
+
+button:hover {
+    background: #ff2f6d;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+    color: #777;
+}
+a {
+    color: #ff4f81;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 Rosy Scripts</h1>
+    <p>  We write. You relax. ✨</p>
+</header>
+
+<section>
+
+    <div class="card">
+        <h2>💖 About Me</h2>
+        <p>
+            I help students by completing handwritten notes, records,
+            assignments and books neatly and on time with beautiful handwriting ❤️
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>📝 Services Offered</h2>
+        <ul>
+                <li>Written</li>
+				<li>Homework</li>
+				<li>Classwork</li>
+				<li>Essays</li>
+				<li>Short answers</li>
+				<li>Long answers</li>
+				<li>Reports</li>
+				<li>Journals</li>
+				<li>Engineering graphics sheets</li>
+               <li> Workshop dairy</li>
+            <li>Project Work Writing</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>💰 Pricing</h2>
+        <p class="price">₹7 per page</p>
+        <p>(Price may vary depending on urgency & content)</p>
+    </div>
+
+    <div class="card">
+        <h2>📩 Request Notes Writing</h2>
+
+        <form onsubmit="sendWhatsApp(); return false;">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="tel" id="phone" placeholder="Your WhatsApp Number" required>
+
+            <select id="workType" required>
+                <option value="">Select Work Type</option>
+              
+				     <option> Written</option>
+					<option>Homework</option>
+						<option>Classwork</option>
+						<option>Essays</option>
+						<option>Short answers</option>
+						<option>Long answers</option>
+						<option>Reports</option>
+						<option>Journals</option>
+						<option>Engineering graphics sheets</option>>
+						
+                        <option>Project Work</option>            </select>
+
+            <input type="number" id="pages" placeholder="Number of Pages" required>
+
+            <textarea id="message" placeholder="Any extra details..." rows="4"></textarea>
+
+            <button type="submit">Send Request on WhatsApp 💬</button>
+        </form>
+    </div>
+
+    <!-- OWNER DETAILS -->
+    <div class="card">
+        <h2>👩‍💼 Owner contact</h2>
+        <p>
+            <strong>Name: Khushi</strong>
+            
+        </p>
+       
+
+        <p>
+            <strong>WhatsApp:</strong>
+            <a href="https://wa.me/91 70282 89149" target="_blank">
+                +91 70282 89149
+            </a>
+        </p>
+
+        <p><strong>Availability:</strong> Monday – Saturday</p>
+        <p><strong>Response Time:</strong> Within 24 hours</p>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Rosy Scripts | Made with ❤️
+</footer>
+
+<script>
+function sendWhatsApp() {
+
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let work = document.getElementById("workType").value;
+    let pages = document.getElementById("pages").value;
+    let msg = document.getElementById("message").value;
+
+    let whatsappNumber = "91 70282 89149"; // 🔴 CHANGE TO HER NUMBER
+
+    let text =
+        "Hello! I want notes writing service.%0A%0A" +
+        "Name: " + name + "%0A" +
+        "Contact: " + phone + "%0A" +
+        "Work Type: " + work + "%0A" +
+        "Pages: " + pages + "%0A" +
+        "Message: " + msg;
+
+    let url = "https://wa.me/" + whatsappNumber + "?text=" + text;
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
